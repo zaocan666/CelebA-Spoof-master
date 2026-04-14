@@ -94,15 +94,14 @@ def get_image(max_number=None):
             raise
 
         if n == Batch_size or idx == len(image_list) - 1:
-            np_final_image_id = np.array(final_image_id)
-            try:
-                np_final_image = np.array(final_image)
-            except:
-                import pdb;pdb.set_trace();
+            # Keep variable-sized cropped faces as a Python list.
+            # The model-side preprocessing will resize/normalize once.
+            batch_image_id = list(final_image_id)
+            batch_image = list(final_image)
             n = 0
             final_image = []
             final_image_id = []
-            yield np_final_image_id, np_final_image
+            yield batch_image_id, batch_image
 
 
 #Get the threshold under several fpr

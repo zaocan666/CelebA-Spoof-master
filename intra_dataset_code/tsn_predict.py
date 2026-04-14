@@ -41,6 +41,7 @@ class TSNPredictor(CelebASpoofDetector):
         self.transform = torchvision.transforms.Compose([
             torchvision.transforms.Resize((self.new_width, self.new_height)),
             torchvision.transforms.ToTensor(),
+            torchvision.transforms.Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5)),
             ])
 
         
